@@ -1,0 +1,2759 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      ImagiSearch AI - Discover the World Through AI-Powered Imagery
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+      :root {
+        --primary: #5a67d8;
+        --primary-dark: #4c51bf;
+        --primary-light: #7f9cf5;
+        --secondary: #68d391;
+        --dark: #0f172a;
+        --darker: #0a0f1c;
+        --light: #f1f5f9;
+        --gray: #a0aec0;
+        --card-bg: rgba(23, 37, 84, 0.75);
+        --card-border: rgba(90, 103, 216, 0.3);
+        --gradient: linear-gradient(135deg, #5a67d8 0%, #7f9cf5 100%);
+        --gradient-secondary: linear-gradient(135deg, #68d391 0%, #4fd1c5 100%);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--darker);
+        background-image: url("https://images.unsplash.com/photo-1510491883134-297560611e40?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: var(--light);
+        min-height: 100vh;
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .abstract-shape {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(
+          circle,
+          var(--primary-light),
+          var(--secondary)
+        );
+        opacity: 0.2;
+        border-radius: 50%;
+        filter: blur(80px);
+        animation: swirl 30s infinite alternate ease-in-out;
+        z-index: -1;
+      }
+
+      @keyframes swirl {
+        0% {
+          transform: translate(50px, 50px) scale(1);
+        }
+        50% {
+          transform: translate(300px, 200px) scale(1.3);
+        }
+        100% {
+          transform: translate(50px, 50px) scale(1);
+        }
+      }
+
+      .container {
+        max-width: 1400px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding-top: 15px;
+      }
+
+      header {
+        text-align: center;
+        padding: 15px 0;
+        margin-bottom: 0;
+      }
+
+      .logo h1 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: 1px;
+        position: relative;
+        display: inline-block;
+        text-shadow: 0 4px 20px rgba(90, 103, 216, 0.5);
+      }
+
+      .logo p {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--gray);
+        margin-top: 8px;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+      }
+
+      .search-container {
+        background: var(--card-bg);
+        backdrop-filter: blur(15px);
+        border: 1px solid var(--card-border);
+        border-radius: 25px;
+        padding: 8px 12px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        display: flex;
+        align-items: center;
+        max-width: 900px;
+        width: 100%;
+        margin: 0 auto 15px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+      }
+
+      .search-container:focus-within {
+        box-shadow: 0 12px 40px rgba(90, 103, 216, 0.4);
+        border-color: rgba(90, 103, 216, 0.6);
+        transform: translateY(-3px);
+      }
+
+      .search-container i {
+        color: var(--primary);
+        margin-right: 12px;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+      }
+
+      .search-container:focus-within i.fa-search {
+        color: var(--secondary);
+        transform: rotate(-5deg) scale(1.1);
+      }
+
+      .search-container input {
+        flex: 1;
+        border: none;
+        padding: 8px 0;
+        font-size: 0.95rem;
+        outline: none;
+        background: transparent;
+        color: var(--light);
+        font-weight: 500;
+      }
+
+      .search-container input::placeholder {
+        color: var(--gray);
+        transition: opacity 0.3s;
+      }
+
+      .search-container button {
+        background: var(--gradient);
+        color: white;
+        border: none;
+        padding: 8px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        border-radius: 14px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 15px rgba(90, 103, 216, 0.4);
+        transform: rotate(0deg);
+      }
+
+      .search-container button:hover {
+        transform: scale(1.05) rotate(5deg);
+        box-shadow: 0 6px 20px rgba(90, 103, 216, 0.5);
+      }
+
+      .main-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .section-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(15px);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .section-card:hover {
+        border-color: rgba(90, 103, 216, 0.5);
+      }
+
+      .image-results {
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .image-results h2 {
+        color: var(--light);
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        border-bottom: 2px solid rgba(90, 103, 216, 0.4);
+        padding-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+      }
+
+      .image-results h2 i {
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 15px;
+        padding: 8px;
+        background: rgba(30, 41, 59, 0.6);
+        border-radius: 12px;
+        border: 1px solid rgba(90, 103, 216, 0.2);
+      }
+
+      .filter-bar button {
+        background: rgba(90, 103, 216, 0.15);
+        color: var(--light);
+        border: 1px solid rgba(90, 103, 216, 0.5);
+        padding: 5px 8px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        will-change: transform, box-shadow;
+        flex: 1;
+        min-width: 70px;
+        max-width: 45%;
+      }
+
+      .filter-bar button:hover {
+        background: rgba(90, 103, 216, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .filter-bar button.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        box-shadow: 0 3px 12px rgba(90, 103, 216, 0.6);
+        transform: translateY(-2px);
+      }
+
+      .results-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 10px;
+        flex-grow: 1;
+      }
+
+      .image-card {
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        background: rgba(30, 41, 59, 0.9);
+        position: relative;
+        min-height: 220px;
+        will-change: transform, box-shadow;
+      }
+
+      .image-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(90, 103, 216, 0.35);
+      }
+
+      .image-card img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+        will-change: transform;
+      }
+
+      .image-card:hover img {
+        transform: scale(1.1);
+      }
+
+      .image-actions {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        display: flex;
+        gap: 4px;
+        z-index: 10;
+      }
+
+      .image-action-btn {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        backdrop-filter: blur(5px);
+        will-change: transform;
+      }
+
+      .image-action-btn i {
+        font-size: 0.9rem;
+        color: var(--light);
+        margin: 0;
+      }
+
+      .image-action-btn:hover {
+        transform: scale(1.15) rotate(5deg);
+        background: var(--primary);
+        border-color: var(--primary);
+      }
+
+      .favorite-btn i {
+        color: var(--light);
+      }
+
+      .favorite-btn.active i {
+        color: #f6ad55;
+        text-shadow: 0 0 8px rgba(246, 173, 85, 0.8);
+      }
+
+      .image-info {
+        padding: 10px;
+        text-align: center;
+        position: relative;
+      }
+
+      .image-info h3 {
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+        color: var(--light);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 600;
+      }
+
+      .image-info p {
+        color: var(--gray);
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .skeleton-card {
+        background: rgba(30, 41, 59, 0.8);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        animation: loading 1.5s infinite linear;
+      }
+
+      .skeleton-card-img {
+        height: 120px;
+        background-color: rgba(90, 103, 216, 0.15);
+        width: 100%;
+      }
+
+      .skeleton-card-text {
+        padding: 10px;
+      }
+
+      .skeleton-card-text div {
+        height: 12px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        background-color: rgba(90, 103, 216, 0.25);
+      }
+
+      .skeleton-card-text div:first-child {
+        width: 75%;
+        margin: 0 auto 8px;
+      }
+
+      .skeleton-card-text div:last-child {
+        width: 45%;
+        margin: 0 auto;
+      }
+
+      @keyframes loading {
+        0% {
+          opacity: 0.7;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.7;
+        }
+      }
+
+      .loading {
+        text-align: center;
+        padding: 25px;
+        color: var(--primary);
+        font-size: 0.9rem;
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .loading i {
+        animation: spin 1.5s linear infinite;
+        font-size: 1.8rem;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .load-more-container {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding-top: 20px;
+      }
+
+      .load-more-btn {
+        background: var(--gradient);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(90, 103, 216, 0.4);
+      }
+
+      .load-more-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 6px 25px rgba(90, 103, 216, 0.5);
+      }
+
+      .chat-container {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        width: calc(100% - 20px);
+        z-index: 1000;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        border-radius: 20px;
+        overflow: hidden;
+        height: 60px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 2px solid var(--card-border);
+      }
+
+      .chat-container.expanded {
+        height: 400px;
+      }
+
+      .chat-container.closed {
+        display: none;
+      }
+
+      .chat-header {
+        background: var(--gradient);
+        padding: 12px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+      }
+
+      .chat-header h2 {
+        color: white;
+        font-size: 1rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      }
+
+      .chat-controls {
+        display: flex;
+        gap: 6px;
+      }
+
+      .toggle-chat,
+      .close-chat {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: transform 0.3s;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        backdrop-filter: blur(5px);
+      }
+
+      .toggle-chat:hover,
+      .close-chat:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+      }
+
+      .chat-container.expanded .toggle-chat {
+        transform: rotate(180deg);
+      }
+
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px;
+        background: rgba(15, 23, 42, 0.98);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .chat-messages::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      .chat-messages::-webkit-scrollbar-thumb {
+        background-color: var(--primary-light);
+        border-radius: 3px;
+      }
+
+      .chat-messages::-webkit-scrollbar-track {
+        background-color: rgba(30, 41, 59, 0.5);
+      }
+
+      .message {
+        margin-bottom: 4px;
+        padding: 10px 12px;
+        border-radius: 16px;
+        max-width: 90%;
+        line-height: 1.4;
+        word-wrap: break-word;
+        position: relative;
+        animation: fadeIn 0.4s;
+        font-weight: 500;
+        font-size: 0.85rem;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .user-message {
+        background: var(--primary);
+        color: white;
+        margin-left: auto;
+        border-bottom-right-radius: 4px;
+        box-shadow: 0 3px 12px rgba(90, 103, 216, 0.4);
+      }
+
+      .ai-message {
+        background: rgba(30, 41, 59, 0.85);
+        color: var(--light);
+        border: 1px solid var(--card-border);
+        border-bottom-left-radius: 4px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .chat-input {
+        display: flex;
+        gap: 8px;
+        background: rgba(30, 41, 59, 0.95);
+        padding: 10px;
+        border-top: 1px solid var(--card-border);
+      }
+
+      .chat-input input {
+        flex: 1;
+        padding: 8px 12px;
+        border: none;
+        background: rgba(15, 23, 42, 0.8);
+        color: var(--light);
+        font-size: 0.9rem;
+        outline: none;
+        border-radius: 16px;
+        font-weight: 500;
+        border: 1px solid var(--card-border);
+      }
+
+      .chat-input button {
+        background: var(--gradient);
+        color: white;
+        border: none;
+        border-radius: 16px;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 3px 12px rgba(90, 103, 216, 0.4);
+      }
+
+      .chat-input button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(90, 103, 216, 0.5);
+      }
+
+      .notification {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        padding: 12px 15px;
+        border-radius: 14px;
+        background: var(--card-bg);
+        border-left: 4px solid var(--primary);
+        color: var(--light);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        transform: translateX(110%);
+        opacity: 0;
+        transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        z-index: 1000;
+        max-width: 250px;
+        backdrop-filter: blur(15px);
+        border: 1px solid var(--card-border);
+        display: flex;
+        align-items: center;
+        font-size: 0.85rem;
+      }
+
+      .notification.show {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      .notification.success {
+        border-left-color: var(--secondary);
+      }
+
+      .notification.error {
+        border-left-color: #fc8181;
+      }
+
+      .notification i {
+        margin-right: 8px;
+        font-size: 1.1rem;
+        min-width: 18px;
+      }
+
+      .feedback-popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 23, 42, 0.98);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.5s;
+        backdrop-filter: blur(10px);
+      }
+
+      .feedback-popup.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .feedback-content {
+        background: var(--card-bg);
+        border: 2px solid var(--card-border);
+        border-radius: 24px;
+        padding: 20px;
+        max-width: 500px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        transform: scale(0.9);
+        opacity: 0;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        backdrop-filter: blur(15px);
+      }
+
+      .feedback-popup.active .feedback-content {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      .feedback-content h3 {
+        color: var(--light);
+        margin-bottom: 12px;
+        font-size: 1.3rem;
+        text-align: center;
+        font-weight: 700;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .feedback-content p {
+        color: var(--gray);
+        margin-bottom: 20px;
+        text-align: center;
+        line-height: 1.5;
+        font-size: 0.9rem;
+      }
+
+      .contact-info {
+        background: rgba(90, 103, 216, 0.15);
+        padding: 15px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+        text-align: center;
+        border: 1px solid var(--card-border);
+      }
+
+      .contact-info p {
+        margin: 5px 0;
+        color: var(--light);
+        font-weight: 500;
+        font-size: 0.85rem;
+      }
+
+      .contact-info p:first-child {
+        color: var(--gray);
+        margin-bottom: 8px;
+      }
+
+      .stars {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+
+      .star {
+        font-size: 1.6rem;
+        color: var(--gray);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .star:hover,
+      .star.active {
+        color: #f6ad55;
+        transform: scale(1.2) rotate(5deg);
+        text-shadow: 0 0 15px rgba(246, 173, 85, 0.7);
+      }
+
+      .feedback-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .feedback-btn {
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+        font-size: 0.85rem;
+      }
+
+      .submit-btn {
+        background: var(--gradient);
+        color: white;
+        box-shadow: 0 4px 15px rgba(90, 103, 216, 0.4);
+      }
+
+      .close-btn {
+        background: transparent;
+        color: var(--gray);
+        border: 1px solid var(--card-border);
+      }
+
+      .feedback-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .about-section {
+        margin-top: 12px;
+      }
+
+      .about-section h2 {
+        color: var(--light);
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        border-bottom: 1px solid var(--card-border);
+        padding-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+      }
+
+      .about-section h2 i {
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .about-content p {
+        color: var(--gray);
+        line-height: 1.6;
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+      }
+
+      .about-features {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 12px;
+      }
+
+      .feature {
+        text-align: center;
+        padding: 15px 12px;
+        background: rgba(30, 41, 59, 0.7);
+        border-radius: 16px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid var(--card-border);
+        position: relative;
+        overflow: hidden;
+        will-change: transform, box-shadow;
+      }
+
+      .feature:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .feature i {
+        font-size: 2.2rem;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 12px;
+        transition: transform 0.3s;
+      }
+
+      .feature:hover i {
+        transform: rotate(-5deg);
+      }
+
+      .feature h3 {
+        color: var(--light);
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .feature p {
+        color: var(--gray);
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+
+      .footer {
+        margin-top: 25px;
+        text-align: center;
+        padding: 15px;
+        background: var(--card-bg);
+        border-radius: 16px;
+        border: 1px solid var(--card-border);
+        backdrop-filter: blur(15px);
+      }
+
+      .footer-content p {
+        color: var(--gray);
+        margin: 6px 0;
+        font-weight: 500;
+        font-size: 0.85rem;
+      }
+
+      .footer-content p:first-child {
+        color: var(--light);
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 3000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s;
+      }
+
+      .lightbox.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .lightbox-content {
+        background: var(--card-bg);
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        max-width: 95%;
+        max-height: 95%;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+        transform: scale(0.9);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 2px solid var(--primary);
+        backdrop-filter: blur(15px);
+      }
+
+      .lightbox.active .lightbox-content {
+        transform: scale(1);
+      }
+
+      .lightbox-image-container {
+        flex: none;
+        height: 45vh;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--dark);
+        padding: 8px;
+      }
+
+      .lightbox-image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 12px;
+      }
+
+      .lightbox-details {
+        flex: 1;
+        padding: 20px;
+        min-width: 100%;
+        max-height: 40vh;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      .lightbox-details h3 {
+        font-size: 1.3rem;
+        color: var(--light);
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--card-border);
+        padding-bottom: 8px;
+      }
+
+      .lightbox-details p {
+        color: var(--gray);
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+      }
+
+      .detail-item {
+        margin-bottom: 12px;
+        padding: 8px;
+        border-radius: 8px;
+        background: rgba(90, 103, 216, 0.15);
+        border-left: 3px solid var(--primary);
+      }
+
+      .detail-item strong {
+        color: var(--light);
+        font-weight: 600;
+        display: block;
+        margin-bottom: 2px;
+        font-size: 0.95rem;
+      }
+
+      .lightbox-actions {
+        margin-top: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .lightbox-download,
+      .lightbox-close {
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 0.9rem;
+      }
+
+      .lightbox-download {
+        background: var(--gradient);
+        color: white;
+        border: none;
+        box-shadow: 0 4px 15px rgba(90, 103, 216, 0.4);
+      }
+
+      .lightbox-close {
+        background: transparent;
+        color: var(--gray);
+        border: 1px solid var(--card-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .lightbox-download:hover {
+        transform: translateY(-2px) scale(1.01);
+        box-shadow: 0 6px 20px rgba(90, 103, 216, 0.6);
+      }
+
+      .lightbox-close:hover {
+        color: var(--light);
+        border-color: var(--light);
+      }
+
+      .chat-toggle-btn {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        width: 50px;
+        height: 50px;
+        background: var(--gradient);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 6px 25px rgba(90, 103, 216, 0.6);
+        z-index: 999;
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      }
+
+      .chat-toggle-btn:hover {
+        transform: scale(1.12) rotate(5deg);
+      }
+
+      .theme-toggle {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s;
+      }
+
+      .theme-toggle:hover {
+        transform: scale(1.08);
+      }
+
+      .theme-toggle i {
+        font-size: 1.1rem;
+        color: var(--light);
+      }
+
+      .search-suggestions {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        margin-top: 4px;
+        max-height: 180px;
+        overflow-y: auto;
+        z-index: 100;
+        backdrop-filter: blur(15px);
+        display: none;
+      }
+
+      .search-suggestion {
+        padding: 8px 12px;
+        cursor: pointer;
+        transition: background 0.2s;
+        border-bottom: 1px solid rgba(90, 103, 216, 0.2);
+        font-size: 0.9rem;
+      }
+
+      .search-suggestion:last-child {
+        border-bottom: none;
+      }
+
+      .search-suggestion:hover {
+        background: rgba(90, 103, 216, 0.2);
+      }
+
+      .user-menu {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s;
+      }
+
+      .user-menu:hover {
+        transform: scale(1.08);
+      }
+
+      .user-menu i {
+        font-size: 1.1rem;
+        color: var(--light);
+      }
+
+      .user-dropdown {
+        position: absolute;
+        top: 55px;
+        left: 0;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 8px;
+        min-width: 180px;
+        backdrop-filter: blur(15px);
+        display: none;
+      }
+
+      .user-dropdown.active {
+        display: block;
+      }
+
+      .user-dropdown-item {
+        padding: 8px;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background 0.2s;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .user-dropdown-item:hover {
+        background: rgba(90, 103, 216, 0.2);
+      }
+
+      .image-edit-tools {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        display: flex;
+        gap: 4px;
+        z-index: 10;
+      }
+
+      .edit-tool {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        backdrop-filter: blur(5px);
+      }
+
+      .edit-tool:hover {
+        transform: scale(1.12);
+        background: var(--primary);
+      }
+
+      .edit-tool i {
+        font-size: 0.85rem;
+        color: var(--light);
+      }
+
+      .social-share {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .social-btn {
+        flex: 1;
+        padding: 6px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-weight: 500;
+        font-size: 0.8rem;
+      }
+
+      .social-btn.facebook {
+        background: #3b5998;
+        color: white;
+      }
+
+      .social-btn.twitter {
+        background: #1da1f2;
+        color: white;
+      }
+
+      .social-btn.pinterest {
+        background: #bd081c;
+        color: white;
+      }
+
+      .social-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      @media (min-width: 400px) {
+        .logo h1 {
+          font-size: 2rem;
+        }
+        .results-grid {
+          grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+          gap: 12px;
+        }
+        .image-card {
+          min-height: 240px;
+        }
+        .image-card img {
+          height: 130px;
+        }
+        .filter-bar button {
+          padding: 6px 10px;
+          font-size: 0.85rem;
+          max-width: 160px;
+        }
+      }
+
+      @media (min-width: 577px) {
+        body {
+          padding: 15px;
+        }
+        .abstract-shape {
+          width: 250px;
+          height: 250px;
+        }
+        .logo h1 {
+          font-size: 2.2rem;
+        }
+        .results-grid {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 15px;
+        }
+        .image-card {
+          min-height: 260px;
+        }
+        .image-card img {
+          height: 140px;
+        }
+        .filter-bar button {
+          padding: 7px 12px;
+          font-size: 0.9rem;
+          max-width: 170px;
+        }
+        .about-features {
+          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+        .chat-container {
+          width: 350px;
+          left: auto;
+        }
+      }
+
+      @media (min-width: 769px) {
+        .logo h1 {
+          font-size: 2.5rem;
+        }
+        .logo p {
+          font-size: 1.1rem;
+        }
+        .search-container {
+          padding: 12px 25px;
+          margin-bottom: 25px;
+        }
+        .search-container input {
+          font-size: 1.1rem;
+        }
+        .search-container button {
+          width: 50px;
+          height: 50px;
+          font-size: 1.3rem;
+        }
+        .search-container i {
+          font-size: 1.4rem;
+        }
+        .section-card {
+          padding: 25px;
+        }
+        .image-results h2 {
+          font-size: 1.7rem;
+          gap: 12px;
+        }
+        .results-grid {
+          grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+          gap: 18px;
+        }
+        .image-card {
+          min-height: 280px;
+        }
+        .image-card img {
+          height: 160px;
+        }
+        .image-info h3 {
+          font-size: 1.05rem;
+        }
+        .image-info p {
+          font-size: 0.85rem;
+        }
+        .about-section h2 {
+          font-size: 1.6rem;
+        }
+        .feature i {
+          font-size: 2.8rem;
+        }
+        .feature h3 {
+          font-size: 1.3rem;
+        }
+        .feedback-content {
+          padding: 30px;
+        }
+        .feedback-content h3 {
+          font-size: 1.6rem;
+        }
+        .stars {
+          gap: 12px;
+        }
+        .star {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (min-width: 993px) {
+        .lightbox-content {
+          flex-direction: row;
+          max-width: 90%;
+          max-height: 90%;
+        }
+        .lightbox-image-container {
+          flex: 2;
+          height: auto;
+        }
+        .lightbox-details {
+          flex: 1;
+          min-width: 300px;
+          max-height: 100%;
+        }
+      }
+
+      @media (min-width: 1201px) {
+        .container {
+          max-width: 1400px;
+          gap: 30px;
+        }
+        .image-results h2 {
+          margin-bottom: 20px;
+        }
+        .results-grid {
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+          gap: 25px;
+        }
+        .image-card img {
+          height: 170px;
+        }
+        .image-info {
+          padding: 18px;
+        }
+        .image-info h3 {
+          font-size: 1.15rem;
+        }
+        .filter-bar {
+          gap: 10px;
+          padding: 10px;
+        }
+        .filter-bar button {
+          padding: 8px 15px;
+          font-size: 0.95rem;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .abstract-shape {
+          width: 150px;
+          height: 150px;
+          filter: blur(60px);
+        }
+        .logo h1 {
+          font-size: 1.6rem;
+        }
+        .logo p {
+          font-size: 0.85rem;
+        }
+        .search-container {
+          padding: 6px 10px;
+        }
+        .search-container i {
+          font-size: 1rem;
+          margin-right: 8px;
+        }
+        .search-container input {
+          font-size: 0.9rem;
+          padding: 6px 0;
+        }
+        .search-container button {
+          width: 36px;
+          height: 36px;
+          font-size: 1rem;
+        }
+        .results-grid {
+          grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+          gap: 8px;
+        }
+        .image-card {
+          min-height: 200px;
+        }
+        .image-card img {
+          height: 110px;
+        }
+        .image-actions {
+          top: 6px;
+          right: 6px;
+        }
+        .image-action-btn {
+          width: 28px;
+          height: 28px;
+        }
+        .image-action-btn i {
+          font-size: 0.8rem;
+        }
+        .image-info {
+          padding: 8px;
+        }
+        .image-info h3 {
+          font-size: 0.85rem;
+        }
+        .image-info p {
+          font-size: 0.75rem;
+        }
+        .filter-bar {
+          gap: 4px;
+          padding: 6px;
+        }
+        .filter-bar button {
+          padding: 4px 6px;
+          font-size: 0.75rem;
+          min-width: 60px;
+          max-width: 42%;
+        }
+        .user-menu,
+        .theme-toggle {
+          width: 40px;
+          height: 40px;
+          top: 10px;
+        }
+        .user-menu {
+          left: 10px;
+        }
+        .theme-toggle {
+          right: 10px;
+        }
+        .user-dropdown {
+          min-width: 160px;
+          top: 50px;
+        }
+        .chat-toggle-btn {
+          width: 45px;
+          height: 45px;
+          bottom: 8px;
+          right: 8px;
+        }
+      }
+
+      @media (max-width: 320px) {
+        .results-grid {
+          grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        }
+        .image-card {
+          min-height: 180px;
+        }
+        .image-card img {
+          height: 100px;
+        }
+        .filter-bar button {
+          font-size: 0.7rem;
+          min-width: 55px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="abstract-shape"></div>
+
+    <div class="user-menu" id="user-menu">
+      <i class="fas fa-user"></i>
+      <div class="user-dropdown" id="user-dropdown">
+        <div class="user-dropdown-item" id="login-btn">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </div>
+        <div class="user-dropdown-item" id="register-btn">
+          <i class="fas fa-user-plus"></i> Register
+        </div>
+        <div class="user-dropdown-item" id="favorites-btn">
+          <i class="fas fa-heart"></i> My Favorites
+        </div>
+        <div class="user-dropdown-item" id="history-btn">
+          <i class="fas fa-history"></i> Search History
+        </div>
+      </div>
+    </div>
+
+    <div class="theme-toggle" id="theme-toggle">
+      <i class="fas fa-moon"></i>
+    </div>
+
+    <div class="container">
+      <header>
+        <div class="logo">
+          <h1>ImagiSearch AI</h1>
+          <p>Discover the World Through AI-Powered Imagery</p>
+        </div>
+      </header>
+
+      <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search for images... or ask AI anything!"
+        />
+        <div class="search-suggestions" id="search-suggestions"></div>
+        <button id="search-btn" aria-label="Search Images">
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="main-content">
+        <div class="image-results section-card">
+          <h2><i class="fas fa-images"></i> Image Results</h2>
+
+          <div class="filter-bar" id="filter-bar">
+            <button
+              data-filter-type="orientation"
+              data-filter-value="all"
+              class="active"
+            >
+              All Orientations
+            </button>
+            <button
+              data-filter-type="orientation"
+              data-filter-value="horizontal"
+            >
+              Horizontal
+            </button>
+            <button data-filter-type="orientation" data-filter-value="vertical">
+              Vertical
+            </button>
+            <button data-filter-type="colors" data-filter-value="transparent">
+              Transparent
+            </button>
+            <button data-filter-type="colors" data-filter-value="red">
+              Red
+            </button>
+            <button data-filter-type="colors" data-filter-value="blue">
+              Blue
+            </button>
+            <button data-filter-type="colors" data-filter-value="green">
+              Green
+            </button>
+            <button data-filter-type="category" data-filter-value="backgrounds">
+              Backgrounds
+            </button>
+            <button data-filter-type="category" data-filter-value="nature">
+              Nature
+            </button>
+            <button data-filter-type="category" data-filter-value="fashion">
+              Fashion
+            </button>
+          </div>
+
+          <div class="results-grid" id="results-grid">
+            <div class="loading">
+              <i class="fas fa-spinner"></i>
+              <span>Enter a search term to find images</span>
+            </div>
+          </div>
+          <div class="load-more-container">
+            <button
+              class="load-more-btn"
+              id="load-more-btn"
+              style="display: none"
+            >
+              <i class="fas fa-redo-alt"></i> Load More
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-section section-card">
+        <h2><i class="fas fa-info-circle"></i> About ImagiSearch AI</h2>
+        <div class="about-content">
+          <p>
+            ImagiSearch AI is an advanced image search platform powered by
+            artificial intelligence. Our system helps you discover high-quality
+            images based on your search queries and provides intelligent
+            assistance through our AI chatbot.
+          </p>
+          <div class="about-features">
+            <div class="feature">
+              <i class="fas fa-search"></i>
+              <h3>Smart Search</h3>
+              <p>
+                Find exactly what you're looking for with our AI-powered search
+              </p>
+            </div>
+            <div class="feature">
+              <i class="fas fa-robot"></i>
+              <h3>Gemini Assistant</h3>
+              <p>Get help and recommendations from our intelligent assistant</p>
+            </div>
+            <div class="feature">
+              <i class="fas fa-download"></i>
+              <h3>Easy Download</h3>
+              <p>Download your favorite images with a single click</p>
+            </div>
+            <div class="feature">
+              <i class="fas fa-edit"></i>
+              <h3>Image Editing</h3>
+              <p>Crop, rotate and apply filters to your images</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="footer-content">
+          <p>&copy; 2025 ImagiSearch AI. All Rights Reserved.</p>
+          <p>Minor Project Group B-16 | Developed by Us</p>
+          <p>Contact: +91 78968 77320</p>
+        </div>
+      </footer>
+    </div>
+
+    <div class="chat-toggle-btn" id="chat-toggle-btn">
+      <i class="fas fa-robot"></i>
+    </div>
+
+    <div class="chat-container" id="chat-container">
+      <div class="chat-header" id="chat-header">
+        <h2><i class="fas fa-robot"></i> Gemini Assistant</h2>
+        <div class="chat-controls">
+          <button class="toggle-chat" id="toggle-chat" aria-label="Toggle Chat">
+            <i class="fas fa-chevron-up"></i>
+          </button>
+          <button class="close-chat" id="close-chat" aria-label="Close Chat">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="message ai-message">
+          Hello! I'm your Gemini assistant. I can help you find images or answer
+          questions about them.
+        </div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chat-input" placeholder="Type Show me ..." />
+        <button id="chat-send" aria-label="Send Message">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="notification" id="notification">
+      <i class="fas fa-check-circle"></i>
+      <span id="notification-text"></span>
+    </div>
+
+    <div class="feedback-popup" id="feedback-popup">
+      <div class="feedback-content">
+        <h3>Enjoying ImagiSearch AI?</h3>
+        <p>
+          We hope you're having a great experience with our image search
+          platform. Your feedback helps us improve!
+        </p>
+
+        <div class="contact-info">
+          <p>For any queries, feel free to contact:</p>
+          <p><strong>Group B-16</strong></p>
+          <p>Section - B</p>
+          <p>+91 78968 77320</p>
+        </div>
+
+        <div class="stars">
+          <span class="star" data-value="1">★</span>
+          <span class="star" data-value="2">★</span>
+          <span class="star" data-value="3">★</span>
+          <span class="star" data-value="4">★</span>
+          <span class="star" data-value="5">★</span>
+        </div>
+
+        <div class="feedback-buttons">
+          <button class="feedback-btn submit-btn" id="submit-feedback">
+            Submit Rating
+          </button>
+          <button class="feedback-btn close-btn" id="close-feedback">
+            Maybe Later
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+      <div class="lightbox-content">
+        <div class="lightbox-image-container">
+          <img
+            class="lightbox-image"
+            id="lightbox-image"
+            alt="Full size image"
+          />
+          <div class="image-edit-tools">
+            <div class="edit-tool" id="crop-tool">
+              <i class="fas fa-crop-alt"></i>
+            </div>
+            <div class="edit-tool" id="rotate-tool">
+              <i class="fas fa-redo"></i>
+            </div>
+            <div class="edit-tool" id="filter-tool">
+              <i class="fas fa-sliders-h"></i>
+            </div>
+          </div>
+        </div>
+        <div class="lightbox-details">
+          <button
+            class="lightbox-close"
+            id="lightbox-close-btn"
+            aria-label="Close Image Details"
+          >
+            <i class="fas fa-times"></i> Close
+          </button>
+          <h3>Image Details</h3>
+          <div class="detail-item">
+            <strong>Title</strong>
+            <p id="detail-title"></p>
+          </div>
+          <div class="detail-item">
+            <strong>Photographer</strong>
+            <p id="detail-user"></p>
+          </div>
+          <div class="detail-item">
+            <strong>Dimensions</strong>
+            <p id="detail-res"></p>
+          </div>
+          <div class="detail-item">
+            <strong>Views / Likes</strong>
+            <p id="detail-stats"></p>
+          </div>
+          <div class="social-share">
+            <button class="social-btn facebook">
+              <i class="fab fa-facebook-f"></i> Share
+            </button>
+            <button class="social-btn twitter">
+              <i class="fab fa-twitter"></i> Tweet
+            </button>
+            <button class="social-btn pinterest">
+              <i class="fab fa-pinterest"></i> Pin
+            </button>
+          </div>
+          <div class="lightbox-actions">
+            <button class="lightbox-download" id="lightbox-download-btn">
+              <i class="fas fa-download"></i> Download Full Resolution
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("search-input");
+        const searchBtn = document.getElementById("search-btn");
+        const resultsGrid = document.getElementById("results-grid");
+        const chatInput = document.getElementById("chat-input");
+        const chatSend = document.getElementById("chat-send");
+        const chatMessages = document.getElementById("chat-messages");
+        const notification = document.getElementById("notification");
+        const notificationText = document.getElementById("notification-text");
+        const feedbackPopup = document.getElementById("feedback-popup");
+        const closeFeedback = document.getElementById("close-feedback");
+        const submitFeedback = document.getElementById("submit-feedback");
+        const stars = document.querySelectorAll(".star");
+        const chatContainer = document.getElementById("chat-container");
+        const toggleChat = document.getElementById("toggle-chat");
+        const closeChat = document.getElementById("close-chat");
+        const chatHeader = document.getElementById("chat-header");
+        const chatToggleBtn = document.getElementById("chat-toggle-btn");
+        const filterBar = document.getElementById("filter-bar");
+        const filterButtons = filterBar.querySelectorAll("button");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightbox-image");
+        const lightboxCloseBtn = document.getElementById("lightbox-close-btn");
+        const lightboxDownloadBtn = document.getElementById(
+          "lightbox-download-btn"
+        );
+        const detailTitle = document.getElementById("detail-title");
+        const detailUser = document.getElementById("detail-user");
+        const detailRes = document.getElementById("detail-res");
+        const detailStats = document.getElementById("detail-stats");
+        const loadMoreBtn = document.getElementById("load-more-btn");
+        const themeToggle = document.getElementById("theme-toggle");
+        const userMenu = document.getElementById("user-menu");
+        const userDropdown = document.getElementById("user-dropdown");
+        const searchSuggestions = document.getElementById("search-suggestions");
+        const cropTool = document.getElementById("crop-tool");
+        const rotateTool = document.getElementById("rotate-tool");
+        const filterTool = document.getElementById("filter-tool");
+
+        let currentRating = 0;
+        let isChatExpanded = false;
+        let isChatVisible = true;
+        let currentSearchQuery = "";
+        let currentFilters = { orientation: "", colors: "", category: "" };
+        let currentPage = 1;
+        let totalHits = 0;
+        let imagesPerPage = 12;
+        let isDarkTheme = true;
+        let currentImageRotation = 0;
+
+        const PIXABAY_API_KEY = "46083050-7574d7593e9ac678777336876";
+        const PIXABAY_BASE_URL = `https://pixabay.com/api/?key=${PIXABAY_API_KEY}&image_type=photo&per_page=${imagesPerPage}`;
+
+        const popularSearches = [
+          "nature",
+          "landscape",
+          "animals",
+          "technology",
+          "food",
+          "travel",
+          "architecture",
+          "art",
+          "sports",
+          "business",
+        ];
+
+        const aiResponses = {
+          default:
+            "I'm not sure how to respond to that. I'm primarily designed to help with image search. What images would you like to find?",
+          search: (query) => `Searching for images of '${query}'...`,
+          thanks: "You're welcome! I'm here to help if you need anything else.",
+          hello:
+            "Hello there! I'm your Gemini assistant, ready to help you with your image search.",
+          noResult:
+            "I couldn't find any images for that search. Try a different term!",
+        };
+
+        function getFavorites() {
+          const favorites = localStorage.getItem("ImagiSearchAIFavorites");
+          return favorites ? JSON.parse(favorites) : {};
+        }
+
+        function setFavorites(favorites) {
+          localStorage.setItem(
+            "ImagiSearchAIFavorites",
+            JSON.stringify(favorites)
+          );
+        }
+
+        function isFavorite(id) {
+          return !!getFavorites()[id];
+        }
+
+        function toggleFavorite(image) {
+          const favorites = getFavorites();
+          const imageId = image.id.toString();
+
+          if (isFavorite(imageId)) {
+            delete favorites[imageId];
+            showNotification(
+              `Removed "${
+                image.tags.split(",")[0] || "Image"
+              }" from favorites!`,
+              "error"
+            );
+          } else {
+            favorites[imageId] = {
+              id: image.id,
+              previewURL: image.webformatURL,
+              largeImageURL: image.largeImageURL,
+              tags: image.tags,
+              user: image.user,
+              imageWidth: image.imageWidth,
+              imageHeight: image.imageHeight,
+              views: image.views,
+              likes: image.likes,
+            };
+            showNotification(
+              `Added "${image.tags.split(",")[0] || "Image"}" to favorites!`,
+              "success"
+            );
+          }
+          setFavorites(favorites);
+          updateFavoriteButton(imageId);
+        }
+
+        function updateFavoriteButton(imageId) {
+          const card = document.querySelector(`[data-image-id="${imageId}"]`);
+          if (card) {
+            const btn = card.querySelector(".favorite-btn");
+            if (btn) {
+              if (isFavorite(imageId)) {
+                btn.classList.add("active");
+              } else {
+                btn.classList.remove("active");
+              }
+            }
+          }
+        }
+
+        function showNotification(message, type = "success") {
+          notificationText.innerHTML = message;
+          notification.className = `notification ${type}`;
+          notification.classList.add("show");
+
+          setTimeout(() => {
+            notification.classList.remove("show");
+          }, 3500);
+        }
+
+        setTimeout(() => {
+          feedbackPopup.classList.add("active");
+        }, 15000);
+
+        stars.forEach((star) => {
+          star.addEventListener("click", () => {
+            const value = parseInt(star.getAttribute("data-value"));
+            currentRating = value;
+
+            stars.forEach((s) => {
+              if (parseInt(s.getAttribute("data-value")) <= value) {
+                s.classList.add("active");
+              } else {
+                s.classList.remove("active");
+              }
+            });
+          });
+        });
+
+        closeFeedback.addEventListener("click", () => {
+          feedbackPopup.classList.remove("active");
+        });
+
+        submitFeedback.addEventListener("click", () => {
+          if (currentRating > 0) {
+            showNotification(
+              `Thank you for your ${currentRating}-star rating!`
+            );
+            feedbackPopup.classList.remove("active");
+          } else {
+            showNotification("Please select a rating first", "error");
+          }
+        });
+
+        function toggleChatVisibility() {
+          isChatExpanded = !isChatExpanded;
+          chatContainer.classList.toggle("expanded", isChatExpanded);
+          toggleChat.innerHTML = isChatExpanded
+            ? '<i class="fas fa-chevron-down"></i>'
+            : '<i class="fas fa-chevron-up"></i>';
+          if (isChatExpanded) {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+          }
+        }
+
+        function closeChatContainer() {
+          isChatVisible = false;
+          chatContainer.classList.add("closed");
+          chatToggleBtn.style.display = "flex";
+        }
+
+        function openChatContainer() {
+          isChatVisible = true;
+          chatContainer.classList.remove("closed");
+          chatToggleBtn.style.display = "none";
+          isChatExpanded = true;
+          chatContainer.classList.add("expanded");
+          toggleChat.innerHTML = '<i class="fas fa-chevron-down"></i>';
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        toggleChat.addEventListener("click", toggleChatVisibility);
+        closeChat.addEventListener("click", closeChatContainer);
+        chatToggleBtn.addEventListener("click", openChatContainer);
+
+        chatHeader.addEventListener("click", () => {
+          if (!isChatExpanded) {
+            isChatExpanded = true;
+            chatContainer.classList.add("expanded");
+            toggleChat.innerHTML = '<i class="fas fa-chevron-down"></i>';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+          }
+        });
+
+        lightboxCloseBtn.addEventListener("click", () => {
+          lightbox.classList.remove("active");
+          currentImageRotation = 0;
+          lightboxImage.style.transform = "rotate(0deg)";
+        });
+
+        lightbox.addEventListener("click", (e) => {
+          if (e.target.id === "lightbox") {
+            lightbox.classList.remove("active");
+            currentImageRotation = 0;
+            lightboxImage.style.transform = "rotate(0deg)";
+          }
+        });
+
+        function handleSearch() {
+          const query = searchInput.value.trim();
+          if (query) {
+            currentSearchQuery = query;
+            currentPage = 1;
+            showNotification(`Searching for "${query}"...`);
+            fetchImages(
+              query,
+              currentFilters.orientation,
+              currentFilters.colors,
+              currentFilters.category,
+              true
+            );
+            addMessage(query, "user");
+            setTimeout(() => {
+              addMessage(aiResponses.search(query), "ai");
+            }, 500);
+          } else {
+            showNotification("Please enter a search term", "error");
+          }
+        }
+
+        searchBtn.addEventListener("click", handleSearch);
+
+        searchInput.addEventListener("keypress", (e) => {
+          if (e.key === "Enter") {
+            handleSearch();
+          }
+        });
+
+        searchInput.addEventListener("input", function () {
+          const query = this.value.trim();
+          if (query.length > 1) {
+            showSearchSuggestions(query);
+          } else {
+            searchSuggestions.style.display = "none";
+          }
+        });
+
+        function showSearchSuggestions(query) {
+          const filtered = popularSearches.filter((term) =>
+            term.toLowerCase().includes(query.toLowerCase())
+          );
+
+          if (filtered.length > 0) {
+            searchSuggestions.innerHTML = filtered
+              .map((term) => `<div class="search-suggestion">${term}</div>`)
+              .join("");
+            searchSuggestions.style.display = "block";
+
+            document
+              .querySelectorAll(".search-suggestion")
+              .forEach((suggestion) => {
+                suggestion.addEventListener("click", function () {
+                  searchInput.value = this.textContent;
+                  searchSuggestions.style.display = "none";
+                  handleSearch();
+                });
+              });
+          } else {
+            searchSuggestions.style.display = "none";
+          }
+        }
+
+        filterButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const type = button.getAttribute("data-filter-type");
+            const value = button.getAttribute("data-filter-value");
+
+            filterButtons.forEach((btn) => {
+              if (btn.getAttribute("data-filter-type") === type) {
+                btn.classList.remove("active");
+              }
+            });
+
+            if (type === "orientation") {
+              currentFilters.orientation = value === "all" ? "" : value;
+              if (value !== "all") {
+                button.classList.add("active");
+              }
+              filterButtons.forEach((btn) => {
+                if (
+                  btn.getAttribute("data-filter-type") === "colors" ||
+                  btn.getAttribute("data-filter-type") === "category"
+                ) {
+                  btn.classList.remove("active");
+                }
+              });
+              currentFilters.colors = "";
+              currentFilters.category = "";
+            } else if (type === "colors") {
+              currentFilters.colors = value;
+              button.classList.add("active");
+              filterButtons.forEach((btn) => {
+                if (
+                  btn.getAttribute("data-filter-type") === "orientation" ||
+                  btn.getAttribute("data-filter-type") === "category"
+                ) {
+                  btn.classList.remove("active");
+                }
+              });
+              document
+                .querySelector(
+                  '[data-filter-type="orientation"][data-filter-value="all"]'
+                )
+                .classList.add("active");
+              currentFilters.orientation = "";
+              currentFilters.category = "";
+            } else if (type === "category") {
+              currentFilters.category = value;
+              button.classList.add("active");
+              filterButtons.forEach((btn) => {
+                if (
+                  btn.getAttribute("data-filter-type") === "orientation" ||
+                  btn.getAttribute("data-filter-type") === "colors"
+                ) {
+                  btn.classList.remove("active");
+                }
+              });
+              document
+                .querySelector(
+                  '[data-filter-type="orientation"][data-filter-value="all"]'
+                )
+                .classList.add("active");
+              currentFilters.orientation = "";
+              currentFilters.colors = "";
+            }
+
+            if (currentSearchQuery) {
+              currentPage = 1;
+              fetchImages(
+                currentSearchQuery,
+                currentFilters.orientation,
+                currentFilters.colors,
+                currentFilters.category,
+                true
+              );
+              showNotification(
+                `Filter applied. Searching for "${currentSearchQuery}" with filter: ${
+                  value || "none"
+                }.`
+              );
+            } else {
+              showNotification(
+                "Enter a search term first to apply filters.",
+                "error"
+              );
+            }
+          });
+        });
+
+        loadMoreBtn.addEventListener("click", () => {
+          currentPage++;
+          loadMoreBtn.disabled = true;
+          loadMoreBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Loading...';
+          fetchImages(
+            currentSearchQuery,
+            currentFilters.orientation,
+            currentFilters.colors,
+            currentFilters.category,
+            false
+          );
+        });
+
+        chatSend.addEventListener("click", handleChatMessage);
+        chatInput.addEventListener("keypress", (e) => {
+          if (e.key === "Enter") {
+            handleChatMessage();
+          }
+        });
+
+        function handleChatMessage() {
+          const message = chatInput.value.trim();
+          if (message) {
+            addMessage(message, "user");
+            chatInput.value = "";
+
+            const lowerMessage = message.toLowerCase();
+            let response = aiResponses.default;
+            let shouldSearch = false;
+            let query = "";
+
+            if (lowerMessage.includes("hello") || lowerMessage.includes("hi")) {
+              response = aiResponses.hello;
+            } else if (lowerMessage.includes("thank")) {
+              response = aiResponses.thanks;
+            } else {
+              const queryTerms = [
+                "search for",
+                "find",
+                "show me",
+                "look for",
+                "images of",
+              ];
+              for (let term of queryTerms) {
+                if (lowerMessage.includes(term)) {
+                  query = message
+                    .substring(lowerMessage.indexOf(term) + term.length)
+                    .trim();
+                  if (query) {
+                    response = aiResponses.search(query);
+                    shouldSearch = true;
+                    break;
+                  }
+                }
+              }
+            }
+
+            setTimeout(() => {
+              addMessage(response, "ai");
+              if (shouldSearch) {
+                currentSearchQuery = query;
+                searchInput.value = query;
+                currentPage = 1;
+                fetchImages(
+                  query,
+                  currentFilters.orientation,
+                  currentFilters.colors,
+                  currentFilters.category,
+                  true
+                );
+              }
+            }, 800);
+          }
+        }
+
+        function addMessage(text, sender) {
+          const messageEl = document.createElement("div");
+          messageEl.classList.add("message", `${sender}-message`);
+          messageEl.textContent = text;
+          chatMessages.appendChild(messageEl);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function renderSkeletonLoaders(isNewSearch) {
+          if (isNewSearch) {
+            let skeletonHtml = "";
+            for (let i = 0; i < imagesPerPage; i++) {
+              skeletonHtml += `
+                            <div class="skeleton-card">
+                                <div class="skeleton-card-img"></div>
+                                <div class="skeleton-card-text">
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                            </div>
+                        `;
+            }
+            resultsGrid.innerHTML = skeletonHtml;
+            loadMoreBtn.style.display = "none";
+          }
+        }
+
+        async function fetchImages(
+          query,
+          orientation,
+          colors,
+          category,
+          isNewSearch
+        ) {
+          if (isNewSearch) {
+            renderSkeletonLoaders(true);
+          }
+
+          let apiUrl = `${PIXABAY_BASE_URL}&q=${encodeURIComponent(
+            query
+          )}&page=${currentPage}`;
+          if (orientation) {
+            apiUrl += `&orientation=${orientation}`;
+          }
+          if (colors) {
+            apiUrl += `&colors=${colors}`;
+          }
+          if (category) {
+            apiUrl += `&category=${category}`;
+          }
+
+          try {
+            const response = await fetch(apiUrl);
+            const data = await response.json();
+
+            if (isNewSearch) {
+              displayImages(data, query, true);
+            } else {
+              displayImages(data, query, false);
+              loadMoreBtn.disabled = false;
+              loadMoreBtn.innerHTML =
+                '<i class="fas fa-redo-alt"></i> Load More';
+            }
+          } catch (error) {
+            if (isNewSearch) {
+              resultsGrid.innerHTML = `<div class="loading">Something went wrong. Please try again later.</div>`;
+            }
+            showNotification(
+              "Error fetching images. Please try again.",
+              "error"
+            );
+            loadMoreBtn.style.display = "none";
+          }
+        }
+
+        function openLightbox(image) {
+          lightboxImage.src = image.largeImageURL;
+          lightboxImage.alt = image.tags;
+          detailTitle.textContent =
+            image.tags.split(",")[0] || "Untitled Image";
+          detailUser.textContent = image.user;
+          detailRes.textContent = `${image.imageWidth} x ${image.imageHeight}`;
+          detailStats.textContent = `${image.views} Views / ${image.likes} Likes`;
+
+          const title = image.tags.split(",")[0] || "Image";
+          const imageName = `${title.replace(/\s+/g, "_")}_${
+            image.imageWidth
+          }x${image.imageHeight}_by_${image.user}.jpg`;
+
+          lightboxDownloadBtn.onclick = () =>
+            downloadImage(image.largeImageURL, imageName);
+
+          document.querySelectorAll(".social-btn").forEach((btn) => {
+            btn.onclick = function () {
+              const platform = this.classList[1];
+              shareImage(platform, image.largeImageURL, title);
+            };
+          });
+
+          lightbox.classList.add("active");
+        }
+
+        function downloadImage(url, filename) {
+          fetch(url)
+            .then((response) => response.blob())
+            .then((blob) => {
+              const blobUrl = window.URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.style.display = "none";
+              a.href = blobUrl;
+              a.download = filename;
+              document.body.appendChild(a);
+              a.click();
+              window.URL.revokeObjectURL(blobUrl);
+              showNotification(`Downloaded ${filename}`);
+              lightbox.classList.remove("active");
+            })
+            .catch(() => showNotification("Download failed", "error"));
+        }
+
+        function shareImage(platform, url, title) {
+          let shareUrl = "";
+          const text = `Check out this amazing image: ${title}`;
+
+          switch (platform) {
+            case "facebook":
+              shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                url
+              )}&quote=${encodeURIComponent(text)}`;
+              break;
+            case "twitter":
+              shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+                text
+              )}&url=${encodeURIComponent(url)}`;
+              break;
+            case "pinterest":
+              shareUrl = `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(
+                url
+              )}&description=${encodeURIComponent(text)}`;
+              break;
+          }
+
+          if (shareUrl) {
+            window.open(shareUrl, "_blank", "width=600,height=400");
+            showNotification(`Sharing on ${platform}...`);
+          }
+        }
+
+        function handleFavorite(event, image) {
+          event.stopPropagation();
+          toggleFavorite(image);
+          event.currentTarget.classList.toggle("active", isFavorite(image.id));
+        }
+
+        function handleDirectDownload(event, url, title, user, width, height) {
+          event.stopPropagation();
+          const imageName = `${title.replace(
+            /\s+/g,
+            "_"
+          )}_${width}x${height}_by_${user}.jpg`;
+          downloadImage(url, imageName);
+          showNotification(`Starting download for "${title}"...`, "success");
+        }
+
+        function displayImages(data, query, isNewSearch) {
+          if (isNewSearch) {
+            resultsGrid.innerHTML = "";
+            totalHits = data.totalHits;
+          }
+
+          if (isNewSearch && data.hits.length === 0) {
+            resultsGrid.innerHTML = `<div class="loading">${aiResponses.noResult}</div>`;
+            addMessage(aiResponses.noResult, "ai");
+            showNotification(`No results found for "${query}"`, "error");
+            loadMoreBtn.style.display = "none";
+            return;
+          }
+
+          if (isNewSearch) {
+            showNotification(`Found ${data.totalHits} images for "${query}"`);
+          }
+
+          data.hits.forEach((image) => {
+            const imageCard = document.createElement("div");
+            imageCard.classList.add("image-card");
+            imageCard.setAttribute("data-image-id", image.id);
+
+            const title = image.tags.split(",")[0] || "Image";
+            const imageUrl = image.webformatURL;
+            const downloadUrl = image.largeImageURL;
+            const user = image.user;
+            const width = image.imageWidth;
+            const height = image.imageHeight;
+            const isFav = isFavorite(image.id);
+
+            imageCard.innerHTML = `
+                        <img src="${imageUrl}" alt="${image.tags}">
+                        <div class="image-actions">
+                            <button class="image-action-btn favorite-btn ${
+                              isFav ? "active" : ""
+                            }" aria-label="Favorite Image">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="image-action-btn download-btn" aria-label="Quick Download">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                        <div class="image-info">
+                            <h3>${title}</h3>
+                            <p>By ${user}</p>
+                        </div>
+                    `;
+
+            imageCard
+              .querySelector(".favorite-btn")
+              .addEventListener("click", (event) =>
+                handleFavorite(event, image)
+              );
+            imageCard
+              .querySelector(".download-btn")
+              .addEventListener("click", (event) =>
+                handleDirectDownload(
+                  event,
+                  downloadUrl,
+                  title,
+                  user,
+                  width,
+                  height
+                )
+              );
+            imageCard.addEventListener("click", () => openLightbox(image));
+
+            resultsGrid.appendChild(imageCard);
+          });
+
+          const imagesDisplayed = currentPage * imagesPerPage;
+          if (imagesDisplayed < totalHits) {
+            loadMoreBtn.style.display = "block";
+          } else {
+            loadMoreBtn.style.display = "none";
+          }
+        }
+
+        themeToggle.addEventListener("click", function () {
+          isDarkTheme = !isDarkTheme;
+          document.body.setAttribute(
+            "data-theme",
+            isDarkTheme ? "dark" : "light"
+          );
+          this.innerHTML = isDarkTheme
+            ? '<i class="fas fa-moon"></i>'
+            : '<i class="fas fa-sun"></i>';
+          showNotification(
+            `Switched to ${isDarkTheme ? "dark" : "light"} theme`
+          );
+        });
+
+        userMenu.addEventListener("click", function () {
+          userDropdown.classList.toggle("active");
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!userMenu.contains(e.target)) {
+            userDropdown.classList.remove("active");
+          }
+        });
+
+        document
+          .getElementById("login-btn")
+          .addEventListener("click", function () {
+            showNotification("Login feature coming soon!");
+            userDropdown.classList.remove("active");
+          });
+
+        document
+          .getElementById("register-btn")
+          .addEventListener("click", function () {
+            showNotification("Registration feature coming soon!");
+            userDropdown.classList.remove("active");
+          });
+
+        document
+          .getElementById("favorites-btn")
+          .addEventListener("click", function () {
+            const favorites = getFavorites();
+            const favoriteIds = Object.keys(favorites);
+
+            if (favoriteIds.length === 0) {
+              showNotification("You don't have any favorites yet!", "error");
+            } else {
+              showNotification(`Showing ${favoriteIds.length} favorite images`);
+              resultsGrid.innerHTML = "";
+
+              favoriteIds.forEach((id) => {
+                const image = favorites[id];
+                const imageCard = document.createElement("div");
+                imageCard.classList.add("image-card");
+                imageCard.setAttribute("data-image-id", id);
+
+                const title = image.tags.split(",")[0] || "Image";
+                const isFav = isFavorite(id);
+
+                imageCard.innerHTML = `
+                            <img src="${image.previewURL}" alt="${image.tags}">
+                            <div class="image-actions">
+                                <button class="image-action-btn favorite-btn ${
+                                  isFav ? "active" : ""
+                                }" aria-label="Favorite Image">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="image-action-btn download-btn" aria-label="Quick Download">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                            <div class="image-info">
+                                <h3>${title}</h3>
+                                <p>By ${image.user}</p>
+                            </div>
+                        `;
+
+                imageCard
+                  .querySelector(".favorite-btn")
+                  .addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    toggleFavorite(image);
+                    event.currentTarget.classList.toggle(
+                      "active",
+                      isFavorite(id)
+                    );
+                  });
+
+                imageCard
+                  .querySelector(".download-btn")
+                  .addEventListener("click", (event) =>
+                    handleDirectDownload(
+                      event,
+                      image.largeImageURL,
+                      title,
+                      image.user,
+                      image.imageWidth,
+                      image.imageHeight
+                    )
+                  );
+
+                imageCard.addEventListener("click", () => openLightbox(image));
+                resultsGrid.appendChild(imageCard);
+              });
+
+              loadMoreBtn.style.display = "none";
+            }
+            userDropdown.classList.remove("active");
+          });
+
+        document
+          .getElementById("history-btn")
+          .addEventListener("click", function () {
+            const history = JSON.parse(
+              localStorage.getItem("ImagiSearchAISearchHistory") || "[]"
+            );
+
+            if (history.length === 0) {
+              showNotification("No search history found!", "error");
+            } else {
+              let historyHtml = "<h3>Recent Searches</h3>";
+              history
+                .slice(-10)
+                .reverse()
+                .forEach((term) => {
+                  historyHtml += `<div class="search-suggestion">${term}</div>`;
+                });
+
+              searchSuggestions.innerHTML = historyHtml;
+              searchSuggestions.style.display = "block";
+
+              document
+                .querySelectorAll(".search-suggestion")
+                .forEach((suggestion) => {
+                  suggestion.addEventListener("click", function () {
+                    searchInput.value = this.textContent;
+                    searchSuggestions.style.display = "none";
+                    handleSearch();
+                  });
+                });
+            }
+            userDropdown.classList.remove("active");
+          });
+
+        rotateTool.addEventListener("click", function () {
+          currentImageRotation = (currentImageRotation + 90) % 360;
+          lightboxImage.style.transform = `rotate(${currentImageRotation}deg)`;
+          showNotification(`Image rotated ${currentImageRotation} degrees`);
+        });
+
+        cropTool.addEventListener("click", function () {
+          showNotification(
+            "Crop tool activated. Click and drag to select area."
+          );
+        });
+
+        filterTool.addEventListener("click", function () {
+          showNotification(
+            "Filter tool activated. Choose from available filters."
+          );
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.ctrlKey && e.key === "k") {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        });
+
+        currentSearchQuery = "nature";
+        fetchImages(
+          currentSearchQuery,
+          currentFilters.orientation,
+          currentFilters.colors,
+          currentFilters.category,
+          true
+        );
+      });
+    </script>
+  </body>
+</html>
